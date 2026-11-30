@@ -1,42 +1,42 @@
 // The first module to run. It imports nothing heavy, so it starts within one round trip of the page opening:
-// checks that this browser can draw the game at all, starts the building downloads alongside the code,
-// keeps the loading bar honest (bytes arrived / bytes expected), and only then starts the game.
-import { wantLit } from './device.js';
-import { load, downloads } from './pack.js';
+// it starts every big download at once (the site build lists them, with sizes, in the page), keeps the loading bar
+// honest — bytes arrived over bytes expected — and only then starts the game. The engine asks pack.js for the same
+// files later and is handed the downloads already under way.
+// In the working tree the page carries no list: nothing is fetched early and the bar only shows the build steps.
+import { raw, expect, downloads } from './pack.js';
 
-const $ = (id) => document.getElementById(id), bar = $('loadBar'), text = $('loadText'), retry = $('loadRetry');
+const $ = (id) => document.getElementById(id), bar = $('loadBar'), text = $('loadText'), retry = $('loadRetry'), lite = document.documentElement.dataset.lite ? $('loadLite') : null;   // the lighter game exists beside the site build only
 let over = false;
-function fail(msg, canRetry = true) { over = true; window.__error = window.__error || msg; text.textContent = msg; bar.parentElement.hidden = true; retry.hidden = !canRetry; }
-retry.addEventListener('click', () => location.reload());
+function fail(msg) { over = true; window.__error = window.__error || msg; text.textContent = msg; bar.parentElement.hidden = true; if (retry) retry.hidden = false; }
+if (retry) retry.addEventListener('click', () => location.reload());
 
-function canDraw() {
-  try { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return false; const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; }
-  catch { return false; }
-}
+let manifest = null; try { manifest = JSON.parse($('manifest').textContent); } catch { /* working tree */ }
+if (manifest) { expect(manifest.assets); for (const u of Object.keys(manifest.assets)) raw(u).catch(() => {}); }   // a failed download is reported by whoever needs the file
 
-// Code: the published page lists every module with its size (tools/web.mjs), and the browser reports each as it lands.
-// The working tree has no such list; there the bar only follows the building data.
+// code: every module with its size, reported by the browser as each one lands
 const mods = new Map();
 for (const l of document.querySelectorAll('link[rel="modulepreload"][data-b]')) mods.set(l.href, { total: +l.dataset.b || 0, done: false });
 const seen = (list) => { for (const e of list) { const m = mods.get(e.name); if (m) m.done = true; } };
-try { new PerformanceObserver((l) => seen(l.getEntries())).observe({ type: 'resource', buffered: true }); } catch { /* the bar then waits for the data only */ }
+try { new PerformanceObserver((l) => seen(l.getEntries())).observe({ type: 'resource', buffered: true }); } catch { /* the bar then follows the data only */ }
 
+const t0 = performance.now();
 function paint() {
-  if (over || bar.dataset.phase) return;   // ui.js takes the bar over once the world is being built
+  if (over || bar.dataset.phase === 'done') return;
   let got = 0, all = 0;
   for (const m of mods.values()) { all += m.total; if (m.done) got += m.total; }
   for (const d of downloads) { all += Math.max(d.total, d.loaded); got += d.loaded; }
-  if (all > 0) { const k = Math.min(1, got / all); bar.style.width = (4 + 56 * k).toFixed(1) + '%'; text.textContent = k < 1 ? '下载中 ' + Math.round(k * 100) + '%' : '就绪，正在搭场景…'; }
+  const k = all > 0 ? Math.min(1, got / all) : 1; bar.dataset.dl = k.toFixed(3);
+  if (!bar.dataset.phase && manifest) {   // until the world starts being built the bar is the download alone
+    bar.style.width = (4 + 66 * k).toFixed(1) + '%';
+    text.textContent = k < 1 ? `下载中 ${(got / 1e6).toFixed(1)} / ${(all / 1e6).toFixed(1)} MB` : '下载完成，正在搭场景…';
+  }
+  if (lite && k < 0.6 && performance.now() - t0 > 12000) lite.hidden = false;   // a slow line: offer the 2 MB version
   setTimeout(paint, 100);
 }
-
-if (!canDraw()) fail('这个浏览器没有开启 WebGL 2，游戏画面出不来。换成新版的 Chrome、Edge 或 Safari 再打开这个链接。', false);
-else {
-  load('stormbase'); if (wantLit) load('stormbase.lit');
-  paint();
-  import('./main.js').then((m) => m.ready).catch((e) => {
-    console.error(e); window.__error = String((e && e.stack) || e);
-    const why = String((e && e.message) || e), net = /fetch|import|network|load/i.test(why) || !navigator.onLine;   // a file that did not arrive, as opposed to a bug
-    fail(net ? '没加载完成，多半是网络断了一下。再试一次通常就好。' : '启动时出了问题：' + why);
-  });
-}
+paint();
+import('./main.js').then((m) => m.ready).catch((e) => {
+  console.error(e); window.__error = String((e && e.stack) || e);
+  const why = String((e && e.message) || e), net = /fetch|import|network|load|^\d{3} /i.test(why) || !navigator.onLine;
+  fail(net ? '没加载完成，多半是网络断了一下。再试一次通常就好。' : '这台设备启动不了完整版：' + why);
+  if (lite) lite.hidden = false;
+});

@@ -1,50 +1,77 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lite="./lite/">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="飓风谷：骑着 FPV 穿越机闯摄影棚的同人小游戏，电脑、手机、手柄都能玩。">
+<script>/* phones, and browsers that cannot unpack or draw this version, get the lighter game; #full overrides it on a phone */(function(){var h=location.hash,m=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform||'')),ok=typeof DecompressionStream==='function'&&!!window.WebGL2RenderingContext;if(!ok||(m&&h!=='#full'))location.replace('./lite/'+location.search+(h==='#play'?h:''));})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>飓风谷 · Storm Valley</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<meta name="description" content="飓风谷：骑着 FPV 穿越机闯摄影棚的同人小游戏。">
 <meta name="theme-color" content="#3f9df0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6a1f'/%3E%3Cpath d='M6 10h20M6 16h14M6 22h18' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}</style>
+<link rel="modulepreload" href="./vendor/three/build/three.core.js" data-b="422062">
+<link rel="modulepreload" href="./vendor/three/build/three.module.js" data-b="392177">
+<link rel="modulepreload" href="./vendor/three/examples/jsm/loaders/GLTFLoader.js" data-b="119861">
+<link rel="modulepreload" href="./src/v/world/decor.js" data-b="52830">
+<link rel="modulepreload" href="./vendor/three/examples/jsm/utils/BufferGeometryUtils.js" data-b="39153">
+<link rel="modulepreload" href="./src/world/terrain.js" data-b="31617">
+<link rel="modulepreload" href="./src/fx/particles.js" data-b="28814">
+<link rel="modulepreload" href="./src/v/enemies.js" data-b="28688">
+<link rel="modulepreload" href="./src/fx/windfx.js" data-b="28676">
+<link rel="modulepreload" href="./src/fx/vortex.js" data-b="27294">
+<link rel="modulepreload" href="./src/world/meadow.js" data-b="26821">
+<link rel="modulepreload" href="./src/v/entrance.js" data-b="26593">
+<link rel="modulepreload" href="./src/v/heli.js" data-b="26285">
+<link rel="modulepreload" href="./src/v/figure.js" data-b="25303">
+<link rel="modulepreload" href="./src/v/ui.js" data-b="23865">
+<link rel="modulepreload" href="./src/v/bot.js" data-b="20586">
+<link rel="modulepreload" href="./src/world/water.js" data-b="18992">
+<link rel="modulepreload" href="./src/v/storm.js" data-b="18285">
+<link rel="modulepreload" href="./src/v/audio.js" data-b="17085">
+<link rel="modulepreload" href="./src/main.js" data-b="16324">
+<link rel="modulepreload" href="./src/core/pipeline.js" data-b="15959">
+<link rel="modulepreload" href="./src/world/river.js" data-b="15713">
+<link rel="modulepreload" href="./src/shaders/common.js" data-b="14996">
+<link rel="modulepreload" href="./src/v/boss.js" data-b="14088">
+<link rel="modulepreload" href="./src/v/fx.js" data-b="13925">
+<link rel="modulepreload" href="./src/v/world/movers.js" data-b="12493">
+<link rel="modulepreload" href="./src/v/world/stormbase.js" data-b="11757">
+<link rel="modulepreload" href="./vendor/three/examples/jsm/utils/SkeletonUtils.js" data-b="11535">
+<link rel="modulepreload" href="./src/v/movement.js" data-b="11344">
+<link rel="modulepreload" href="./src/v/input.js" data-b="11104">
+<link rel="modulepreload" href="./src/world/props.js" data-b="10874">
+<link rel="modulepreload" href="./src/world/clouds.js" data-b="10715">
+<link rel="modulepreload" href="./src/v/cloudsea.js" data-b="9966">
+<link rel="modulepreload" href="./src/v/game.js" data-b="9570">
+<link rel="modulepreload" href="./src/fx/strip.js" data-b="9414">
+<link rel="modulepreload" href="./src/v/world/studio.js" data-b="9284">
+<link rel="modulepreload" href="./src/v/world/meshcol.js" data-b="8659">
+<link rel="modulepreload" href="./src/v/world/collide.js" data-b="8458">
+<link rel="modulepreload" href="./src/fx/wake.js" data-b="8394">
+<link rel="modulepreload" href="./src/v/cine.js" data-b="8236">
+<link rel="modulepreload" href="./src/v/player.js" data-b="7520">
+<link rel="modulepreload" href="./src/campus.js" data-b="7436">
+<link rel="modulepreload" href="./src/v/levels.js" data-b="6718">
+<link rel="modulepreload" href="./src/v/util.js" data-b="5750">
+<link rel="modulepreload" href="./src/pack.js" data-b="5339">
+<link rel="modulepreload" href="./src/v/config.js" data-b="5305">
+<link rel="modulepreload" href="./src/v/rings.js" data-b="5132">
+<link rel="modulepreload" href="./src/v/world/index.js" data-b="4914">
+<link rel="modulepreload" href="./src/world/sky.js" data-b="4602">
+<link rel="modulepreload" href="./src/v/toon.js" data-b="4581">
+<link rel="modulepreload" href="./src/v/world/course.js" data-b="4070">
+<link rel="modulepreload" href="./src/core/ctx.js" data-b="3429">
+<link rel="modulepreload" href="./src/boot.js" data-b="3112">
+<link rel="modulepreload" href="./src/v/world/terrain.js" data-b="2470">
+<script type="application/json" id="manifest">{"assets":{"assets/terrain/height.u16":6825969,"src/v/world/stormbase.bin":198263,"src/v/world/stormbase.lit.bin":649107,"assets/models/lighthouse.glb":3797262,"assets/models/menhir.glb":580831,"assets/models/boulders.glb":572212,"assets/models/tree.glb":1732761,"assets/terrain/light.webp":2659338,"assets/terrain/splat.webp":1444798,"assets/terrain/tint.webp":112376,"assets/textures/cliff_c.webp":874628,"assets/textures/cliff_n.webp":392254,"assets/textures/rock_c.webp":900294,"assets/textures/rock_n.webp":541664,"assets/textures/scree_c.webp":1145790,"assets/textures/scree_n.webp":493858,"assets/textures/ground_c.webp":1559588,"assets/textures/ground_n.webp":819478,"assets/textures/sand_c.webp":596282,"assets/textures/sand_n.webp":162708,"assets/textures/pebbles_c.webp":824112,"assets/textures/pebbles_n.webp":219776,"assets/textures/cobble_c.webp":195964,"assets/textures/cobble_n.webp":57462,"assets/textures/flagstone_c.webp":127312,"assets/textures/flagstone_n.webp":45202,"assets/fonts/YouSheBiaoTiHei.sub.ttf":74096,"assets/fonts/AlimamaShuHeiTi-Bold.woff2":594404}}</script>
+</head>
+<body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>飓风谷</title>
-<link rel="modulepreload" href="./vendor/three.core.js" data-b="422062">
-<link rel="modulepreload" href="./vendor/three.module.js" data-b="392177">
-<link rel="modulepreload" href="./src/world/decor.js" data-b="52696">
-<link rel="modulepreload" href="./src/enemies.js" data-b="28071">
-<link rel="modulepreload" href="./src/figure.js" data-b="24599">
-<link rel="modulepreload" href="./src/ui.js" data-b="22348">
-<link rel="modulepreload" href="./src/bot.js" data-b="20586">
-<link rel="modulepreload" href="./src/world/terrain.js" data-b="18337">
-<link rel="modulepreload" href="./src/audio.js" data-b="17085">
-<link rel="modulepreload" href="./src/fx.js" data-b="12697">
-<link rel="modulepreload" href="./src/world/movers.js" data-b="12516">
-<link rel="modulepreload" href="./src/boss.js" data-b="11799">
-<link rel="modulepreload" href="./src/movement.js" data-b="11364">
-<link rel="modulepreload" href="./src/input.js" data-b="11104">
-<link rel="modulepreload" href="./src/main.js" data-b="10578">
-<link rel="modulepreload" href="./src/world/flora.js" data-b="9957">
-<link rel="modulepreload" href="./src/world/stormbase.js" data-b="9200">
-<link rel="modulepreload" href="./src/world/meshcol.js" data-b="8659">
-<link rel="modulepreload" href="./src/game.js" data-b="8584">
-<link rel="modulepreload" href="./src/world/sky.js" data-b="8548">
-<link rel="modulepreload" href="./src/world/collide.js" data-b="8458">
-<link rel="modulepreload" href="./src/player.js" data-b="7540">
-<link rel="modulepreload" href="./src/world/structures.js" data-b="7123">
-<link rel="modulepreload" href="./src/world/studio.js" data-b="6817">
-<link rel="modulepreload" href="./src/levels.js" data-b="6635">
-<link rel="modulepreload" href="./src/world/index.js" data-b="6004">
-<link rel="modulepreload" href="./src/util.js" data-b="5770">
-<link rel="modulepreload" href="./src/post.js" data-b="5696">
-<link rel="modulepreload" href="./src/config.js" data-b="5305">
-<link rel="modulepreload" href="./src/rings.js" data-b="5095">
-<link rel="modulepreload" href="./src/pack.js" data-b="4621">
-<link rel="modulepreload" href="./src/toon.js" data-b="4382">
-<link rel="modulepreload" href="./src/world/course.js" data-b="4070">
-<link rel="modulepreload" href="./src/cine.js" data-b="3884">
-<link rel="modulepreload" href="./src/boot.js" data-b="2841">
-<link rel="modulepreload" href="./src/device.js" data-b="1037">
 <style>
   /* Layout: one full-screen stage. The 3D view fills it; HUD pieces hug the four corners and the top centre,
      menus sit lower-left over the live scene like a title card on a background painting. */
@@ -175,7 +202,7 @@
   #dlgText { margin: 0; min-height: 3em; font-size: clamp(15px, 2.1vw, 19px); font-weight: 600; line-height: 1.5; } #dialog[data-who="n"] #dlgText { font-style: italic; color: var(--mut); }
   .dlg small { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; color: var(--mut); font-size: 12px; } .dlg small button { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); font-weight: 700; font-size: 12px; }
   #cine { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-  #cine::before, #cine::after { content: ""; position: absolute; left: 0; right: 0; height: 11%; background: #0d1830; } #cine::before { top: 0; } #cine::after { bottom: 0; }
+  #cine::before, #cine::after { content: ""; position: absolute; left: 0; right: 0; height: 11%; background: #000; } #cine::before { top: 0; } #cine::after { bottom: 0; }
   #caption { position: absolute; left: 0; right: 0; bottom: 14%; padding: 0 max(20px, var(--gl)); text-align: center; font-size: clamp(16px, 2.6vw, 26px); font-weight: 700; color: #fff; text-shadow: 0 2px 0 var(--ink), 0 0 14px rgba(13, 24, 48, .9); transition: opacity .5s; text-wrap: balance; }
   #titleCard { position: absolute; left: 0; right: 0; top: 30%; text-align: center; opacity: 0; transform: scale(1.2); transition: opacity .5s, transform .9s cubic-bezier(.2, .9, .2, 1); }
   #titleCard.on { opacity: 1; transform: scale(1); } #titleCard b { display: block; font: clamp(64px, 15vw, 170px)/.95 var(--font-d); color: #fff; -webkit-text-stroke: clamp(6px, .9vw, 10px) var(--ink); paint-order: stroke fill; text-shadow: clamp(5px, .8vw, 9px) clamp(5px, .8vw, 9px) 0 var(--orange); }
@@ -195,6 +222,7 @@
   .screen { position: absolute; inset: 0; z-index: 5; display: flex; padding: 20px var(--gr) max(20px, env(safe-area-inset-bottom, 0px)) var(--gl); }
   #title { align-items: flex-end; background: linear-gradient(20deg, rgba(22, 60, 130, .55) 0%, rgba(22, 60, 130, 0) 55%); }
   .tblock { display: grid; gap: 12px; max-width: 620px; padding-bottom: 2vh; }
+  a.ghost { display: inline-block; text-decoration: none; color: var(--ink); pointer-events: auto; }
   .kicker { margin: 0; font: 700 13px/1.5 var(--font-b); letter-spacing: .22em; color: #fff; text-shadow: 0 2px 0 var(--ink); }
   h1 { margin: 0; font: clamp(64px, 15vw, 172px)/.92 var(--font-d); color: #fff; -webkit-text-stroke: clamp(6px, .9vw, 10px) var(--ink); paint-order: stroke fill; text-shadow: clamp(5px, .8vw, 9px) clamp(5px, .8vw, 9px) 0 var(--orange); letter-spacing: .06em; }
   .lede { margin: 0; max-width: 34em; font-size: clamp(14px, 1.7vw, 17px); font-weight: 600; color: #fff; text-shadow: 0 2px 0 var(--ink), 0 0 12px rgba(22, 40, 90, .8); text-wrap: balance; }
@@ -220,13 +248,46 @@
   #load { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 14px; background: linear-gradient(#3f9df0, #b8e4ff 78%); transition: opacity .6s; text-align: center; padding: 20px; }
   #load.gone { opacity: 0; pointer-events: none; }
   #load b { font: clamp(48px, 11vw, 96px)/1 var(--font-d); color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--orange); }
-  #load span { font-weight: 700; color: var(--ink); max-width: 30em; text-wrap: balance; } #load em { display: block; width: min(260px, 70vw); height: 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); overflow: hidden; } #loadBar { display: block; width: 4%; height: 100%; background: var(--orange); transition: width .25s; }
+  #load span { font-weight: 700; color: var(--ink); max-width: 30em; text-wrap: balance; } #load .row { justify-content: center; } #load em { display: block; width: min(260px, 70vw); height: 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); overflow: hidden; } #loadBar { display: block; width: 4%; height: 100%; background: var(--orange); transition: width .25s; }
   @media (prefers-reduced-motion: reduce) { #banner.show, #photo.show { animation-duration: .01s; animation-fill-mode: none; opacity: 1; } .track.low .fill, .arrow.warn s { animation: none; } }
-</style>
-</head>
-<body>
 
-<div id="app" data-pack="z" data-sizes='{"stormbase":230352,"stormbase.lit":784896}' data-state="load" data-device="kbm">
+  /* valley2 — the level card: a viewfinder closes on the scene, the level's name lands like a film title */
+  @font-face { font-family: "YSBT"; src: url(./assets/fonts/YouSheBiaoTiHei.sub.ttf); font-display: swap; }
+  @font-face { font-family: "ALSH"; src: url(./assets/fonts/AlimamaShuHeiTi-Bold.woff2); font-display: swap; }
+  #lvcard { position: absolute; inset: 0; pointer-events: none; z-index: 6; color: #fff; --o: #ff5b14; }
+  #lvcard[hidden] { display: none; }
+  #lvcard .c { position: absolute; width: 5.2vmin; height: 5.2vmin; border: 0 solid rgba(255,255,255,.92); opacity: 0; }
+  #lvcard .c.tl { left: 6%; top: 11%; border-left-width: 3px; border-top-width: 3px; } #lvcard .c.tr { right: 6%; top: 11%; border-right-width: 3px; border-top-width: 3px; }
+  #lvcard .c.bl { left: 6%; bottom: 11%; border-left-width: 3px; border-bottom-width: 3px; } #lvcard .c.br { right: 6%; bottom: 11%; border-right-width: 3px; border-bottom-width: 3px; }
+  #lvcard .rec { position: absolute; left: calc(6% + 7vmin); top: calc(11% + 0.6vmin); display: flex; align-items: center; gap: 1.1vmin; font: 700 1.9vmin/1 "ALSH", var(--font-b); letter-spacing: .16em; opacity: 0; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  #lvcard .rec s { width: 1.5vmin; height: 1.5vmin; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 1.4vmin #ff3b30; animation: lvblink 1s steps(2) infinite; }
+  #lvcard .rec em { font-style: normal; font-variant-numeric: tabular-nums; opacity: .85; margin-left: 1.2vmin; }
+  #lvcard .meta { position: absolute; right: calc(6% + 7vmin); bottom: calc(11% + 0.8vmin); font: 700 1.6vmin/1 "ALSH", var(--font-b); letter-spacing: .22em; opacity: 0; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  #lvcard .lvmain { position: absolute; left: 9%; bottom: 19%; }
+  #lvcard .num { position: absolute; left: -1.2vmin; bottom: 7.4vmin; font: 34vmin/0.8 "YSBT", var(--font-d); color: transparent; -webkit-text-stroke: 0.36vmin var(--o); opacity: 0; transform: translateX(-6vmin) skewX(-8deg); letter-spacing: -.02em; }
+  #lvcard .kick { position: relative; font: 700 2.1vmin/1 "ALSH", var(--font-b); letter-spacing: .5em; color: var(--o); opacity: 0; transform: translateY(1.5vmin); text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+  #lvcard h3 { position: relative; margin: 1.6vmin 0 0; font: 13.5vmin/1.02 "YSBT", var(--font-d); font-weight: 400; letter-spacing: .02em; white-space: nowrap; text-shadow: 0.45vmin 0.6vmin 0 rgba(0,0,0,.42), 0 0 5vmin rgba(0,0,0,.35); opacity: 0; transform: translateY(4vmin) skewX(-6deg); filter: blur(1.6vmin); }
+  #lvcard .rule { position: relative; height: 0.6vmin; width: 0; background: var(--o); margin: 2.2vmin 0 1.8vmin; box-shadow: 0 0 2.4vmin rgba(255,91,20,.6); }
+  #lvcard p { position: relative; margin: 0; font: 700 2.9vmin/1 "ALSH", var(--font-b); letter-spacing: .28em; opacity: 0; transform: translateY(1.5vmin); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  #lvcard.on .c { animation: lvcorner .5s cubic-bezier(.2,.8,.2,1) .05s both; }
+  #lvcard.on .rec, #lvcard.on .meta { animation: lvfade .4s ease .35s both; }
+  #lvcard.on .num { animation: lvnum .9s cubic-bezier(.16,.84,.24,1) .25s both; }
+  #lvcard.on .kick { animation: lvrise .5s cubic-bezier(.16,.84,.24,1) .45s both; }
+  #lvcard.on h3 { animation: lvtitle .7s cubic-bezier(.16,.84,.24,1) .55s both; }
+  #lvcard.on .rule { animation: lvrule .6s cubic-bezier(.3,.9,.2,1) .95s both; }
+  #lvcard.on p { animation: lvrise .5s cubic-bezier(.16,.84,.24,1) 1.1s both; }
+  #lvcard.out { animation: lvout .42s cubic-bezier(.5,0,.9,.4) both; }
+  @keyframes lvblink { 50% { opacity: .15; } }
+  @keyframes lvcorner { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: scale(1); } }
+  @keyframes lvfade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lvnum { from { opacity: 0; transform: translateX(-10vmin) skewX(-8deg); } to { opacity: .9; transform: translateX(0) skewX(-8deg); } }
+  @keyframes lvrise { from { opacity: 0; transform: translateY(1.5vmin); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes lvtitle { from { opacity: 0; transform: translateY(4vmin) skewX(-6deg); filter: blur(1.6vmin); } to { opacity: 1; transform: translateY(0) skewX(-6deg); filter: blur(0); } }
+  @keyframes lvrule { from { width: 0; } to { width: 34vmin; } }
+  @keyframes lvout { to { opacity: 0; transform: scale(1.04); filter: blur(1.2vmin); } }
+</style>
+
+<div id="app" data-state="load" data-device="kbm">
   <canvas id="view" tabindex="0"></canvas>
   <div id="touch">
     <div id="tBase"><div id="tKnob"></div></div>
@@ -259,13 +320,14 @@
     <div id="flash"></div>
   </div>
 
+  <div id="lvcard" hidden><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="rec"><s></s><span>REC</span><em id="lvTc">00:00:00:00</em></div><div class="lvmain"><div class="num" id="lvNum">01</div><div class="kick" id="lvKick">LEVEL 01</div><h3 id="lvName"></h3><div class="rule"></div><p id="lvSub"></p></div><div class="meta" id="lvMeta">4K · 25P · TLCI 99</div></div>
   <section id="title" class="screen" hidden>
     <div class="tblock">
       <p class="kicker">STORM VALLEY · FPV · 同人自制，非影视飓风官方出品</p>
       <h1>飓风谷</h1>
       <p class="lede">入职第一天，骑着公司的 FPV 穿越机到园区门口报到。<span style="white-space:nowrap">李四维</span>带着摄影组等在门口，Tim 在屋顶上架好了机位。你很小，他们很大：钻桌底、穿灯阵，别被拍到。</p>
       <div class="row"><button id="btnStory" class="big">故事模式</button><button id="btnSelect" class="ghost">选择关卡</button><button id="btnStoryNew" class="ghost" hidden>从头讲起</button></div>
-      <div class="row"><button id="btnQuality" class="ghost">画质：自动</button><button id="btnSound" class="ghost">声音：开</button></div>
+      <div class="row"><button id="btnQuality" class="ghost">画质：自动</button><button id="btnSound" class="ghost">声音：开</button><a id="titleLite" class="ghost" hidden href="./lite/">轻量版（手机 / 旧电脑）</a></div>
       <div id="titleKeys" class="keys"></div>
       <div id="rotate">把手机横过来，视野更宽。</div>
     </div>
@@ -277,7 +339,7 @@
     <div class="card">
       <p class="kicker">暂停</p><h2>先悬停一会儿</h2>
       <div class="row"><button id="btnResume" class="big">继续</button><button id="btnRestart" class="ghost">重打这一关</button><button id="btnMenu2" class="ghost">回主菜单</button></div>
-      <div class="row"><button id="btnQuality2" class="ghost">画质：自动</button><button id="btnSound2" class="ghost">声音：开</button></div>
+      <div class="row"><button id="btnQuality2" class="ghost">画质：自动</button><button id="btnSound2" class="ghost">声音：开</button><a id="pauseLite" class="ghost" hidden href="./lite/">换成轻量版</a></div>
       <div id="pauseKeys" class="keys"></div>
     </div>
   </section>
@@ -291,7 +353,7 @@
   <section id="dialog" hidden><div class="dlg" id="dlgBox"><span id="dlgWho"></span><p id="dlgText"></p><small><span id="dlgHint">点击或按回车继续</span><button id="btnSkip">跳过对话</button></small></div></section>
   <div id="cine" hidden><div id="titleCard"><b>飓风谷</b><span>STORM VALLEY</span></div><div id="caption"></div><button id="btnSkipCine">跳过</button></div>
 
-  <div id="load"><b>飓风谷</b><span id="loadText">准备中…</span><em><i id="loadBar"></i></em><button id="loadRetry" class="ghost" hidden>再试一次</button></div>
+  <div id="load"><b>飓风谷</b><span id="loadText">准备中…</span><em><i id="loadBar"></i></em><div class="row"><button id="loadRetry" class="ghost" hidden>再试一次</button><a id="loadLite" class="ghost" hidden href="./lite/">先玩轻量版（2 MB）</a></div></div>
 </div>
 <script type="module" src="./src/boot.js"></script>
 </body>
