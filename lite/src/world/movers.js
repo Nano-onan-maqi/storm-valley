@@ -41,11 +41,11 @@ export function buildMovers(G, col, decor) {
     ticks.push((dt, t) => { const y = Y + 1.2 + (0.5 + 0.5 * Math.sin(t * 0.5)) * 7.5; g.position.set(PAD.x, y, PAD.z); g.rotation.set(Math.sin(t * 1.3) * 0.03, t * 0.25, Math.cos(t * 1.1) * 0.03); put(b, PAD.x, PAD.z, y + 0.25 * K, y + 1.05 * K, t * 0.25); }); }
 
   // ---- the glass lift: ground, second, third, and back, with a wait at each
-  { const L = [40.2, 10.9, 42.4, 13.1], cu = (L[0] + L[2]) / 2, cv = (L[1] + L[3]) / 2, w = L[2] - L[0] - 0.2, d = L[3] - L[1] - 0.2;
+  { const L = [7.0, 17.55, 9.25, 19.75], cu = (L[0] + L[2]) / 2, cv = (L[1] + L[3]) / 2, w = L[2] - L[0] - 0.2, d = L[3] - L[1] - 0.2;
     const g = prop((A) => { A.b(w, 0.08, d, 0, -0.04, 0, 0x9aa3b4); A.b(w, 0.06, d, 0, 2.23, 0, C.dark); for (const sx of [-1, 1]) for (const sz of [-1, 1]) A.b(0.05, 2.2, 0.05, sx * (w / 2 - 0.03), 1.1, sz * (d / 2 - 0.03), C.dark); A.b(w - 0.8, 0.02, d - 0.8, 0, 2.19, 0, C.warm, { glow: true }); A.b(w - 0.1, 0.04, 0.04, 0, 1.0, -d / 2 + 0.04, C.metal); }, s);
     const floor = box(w / 2 * s, d / 2 * s, true), roof = box(w / 2 * s, d / 2 * s, true); floor.slab = roof.slab = true;   // the car is 2.2 m tall: room is left above it at the top stop
-    const stops = [SB.F1 + 0.085, SB.F2 + 0.085, SB.F3 + 0.085, SB.F2 + 0.085]; let i = 0, wait = 2, y = stops[0];
-    ticks.push((dt) => { const to = stops[(i + 1) % 4]; if (wait > 0) wait -= dt; else { const dy = to - y, step = 1.25 * dt; if (Math.abs(dy) <= step) { y = to; i = (i + 1) % 4; wait = 2.6; } else y += Math.sign(dy) * step; }
+    const stops = [SB.F1 + 0.085, SB.F2 + 0.085]; let i = 0, wait = 2, y = stops[0];   // v11: the entrance lift serves 1F and 2F
+    ticks.push((dt) => { const to = stops[(i + 1) % stops.length]; if (wait > 0) wait -= dt; else { const dy = to - y, step = 1.25 * dt; if (Math.abs(dy) <= step) { y = to; i = (i + 1) % stops.length; wait = 2.6; } else y += Math.sign(dy) * step; }
       plan(cu, cv, y, v); g.position.copy(v); put(floor, v.x, v.z, v.y - 0.1 * s, v.y + 0.01); put(roof, v.x, v.z, v.y + 2.19 * s, v.y + 2.27 * s); }); }
 
   // ---- robot vacuums on the atrium's timber floor: round and round, one each way

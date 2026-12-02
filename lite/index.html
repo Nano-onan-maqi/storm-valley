@@ -11,7 +11,7 @@
 <title>飓风谷</title>
 <link rel="modulepreload" href="./vendor/three.core.js" data-b="422062">
 <link rel="modulepreload" href="./vendor/three.module.js" data-b="392177">
-<link rel="modulepreload" href="./src/world/decor.js" data-b="52696">
+<link rel="modulepreload" href="./src/world/decor.js" data-b="52785">
 <link rel="modulepreload" href="./src/enemies.js" data-b="28071">
 <link rel="modulepreload" href="./src/figure.js" data-b="24599">
 <link rel="modulepreload" href="./src/ui.js" data-b="22348">
@@ -19,7 +19,7 @@
 <link rel="modulepreload" href="./src/world/terrain.js" data-b="18337">
 <link rel="modulepreload" href="./src/audio.js" data-b="17085">
 <link rel="modulepreload" href="./src/fx.js" data-b="12697">
-<link rel="modulepreload" href="./src/world/movers.js" data-b="12516">
+<link rel="modulepreload" href="./src/world/movers.js" data-b="12554">
 <link rel="modulepreload" href="./src/boss.js" data-b="11799">
 <link rel="modulepreload" href="./src/movement.js" data-b="11364">
 <link rel="modulepreload" href="./src/input.js" data-b="11104">
@@ -33,15 +33,15 @@
 <link rel="modulepreload" href="./src/player.js" data-b="7540">
 <link rel="modulepreload" href="./src/world/structures.js" data-b="7123">
 <link rel="modulepreload" href="./src/world/studio.js" data-b="6817">
-<link rel="modulepreload" href="./src/levels.js" data-b="6635">
+<link rel="modulepreload" href="./src/levels.js" data-b="6686">
 <link rel="modulepreload" href="./src/world/index.js" data-b="6004">
 <link rel="modulepreload" href="./src/util.js" data-b="5770">
 <link rel="modulepreload" href="./src/post.js" data-b="5696">
 <link rel="modulepreload" href="./src/config.js" data-b="5305">
 <link rel="modulepreload" href="./src/rings.js" data-b="5095">
 <link rel="modulepreload" href="./src/pack.js" data-b="4621">
+<link rel="modulepreload" href="./src/world/course.js" data-b="4552">
 <link rel="modulepreload" href="./src/toon.js" data-b="4382">
-<link rel="modulepreload" href="./src/world/course.js" data-b="4070">
 <link rel="modulepreload" href="./src/cine.js" data-b="3884">
 <link rel="modulepreload" href="./src/boot.js" data-b="2841">
 <link rel="modulepreload" href="./src/device.js" data-b="1037">
@@ -224,10 +224,12 @@
   #load span { font-weight: 700; color: var(--ink); max-width: 30em; text-wrap: balance; } #load em { display: block; width: min(260px, 70vw); height: 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); overflow: hidden; } #loadBar { display: block; width: 4%; height: 100%; background: var(--orange); transition: width .25s; }
   @media (prefers-reduced-motion: reduce) { #banner.show, #photo.show { animation-duration: .01s; animation-fill-mode: none; opacity: 1; } .track.low .fill, .arrow.warn s { animation: none; } }
 </style>
+<style>#sw{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(18,20,24,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(0,0,0,.22);font:600 12.5px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none}
+#sw a{color:#eceff2;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap}#sw a:hover{background:rgba(255,255,255,.15)}#sw a[aria-current]{background:#d94e1f;color:#fff}body.hide #sw{display:none}#sw{display:none}body:has(#load:not([hidden])) #sw,body:has(#title:not([hidden])) #sw,body:has(#select:not([hidden])) #sw,body:has(#pause:not([hidden])) #sw,body:has(#result:not([hidden])) #sw{display:flex}#sw{left:auto;right:max(10px,env(safe-area-inset-right,0px));transform:none}</style>
 </head>
 <body>
 
-<div id="app" data-pack="z" data-sizes='{"stormbase":230352,"stormbase.lit":784896}' data-state="load" data-device="kbm">
+<div id="app" data-pack="z" data-sizes='{"stormbase":245124,"stormbase.lit":801768}' data-state="load" data-device="kbm">
   <canvas id="view" tabindex="0"></canvas>
   <div id="touch">
     <div id="tBase"><div id="tKnob"></div></div>
@@ -295,5 +297,6 @@
   <div id="load"><b>飓风谷</b><span id="loadText">准备中…</span><em><i id="loadBar"></i></em><button id="loadRetry" class="ghost" hidden>再试一次</button></div>
 </div>
 <script type="module" src="./src/boot.js"></script>
+<nav id="sw" aria-label="切换场景"><a href="./" aria-current="page">冒险游戏</a><a href="../scene/">1:1 漫游</a><a href="../scene/gouache.html">水粉速写</a></nav>
 </body>
 </html>

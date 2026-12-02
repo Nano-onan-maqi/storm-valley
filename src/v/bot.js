@@ -142,7 +142,7 @@ export function createBot(G, mode, personaKey = 'expert') {
       return;
     }
     if (G.state === 'select') { if (stateT > 0.6 && t - lastConfirm > 1.5) { lastConfirm = t; document.querySelector(`.lcard[data-i="${pickLevel}"]`).click(); log('picked level ' + pickLevel); } return; }
-    if (G.state === 'cutscene') { if (!R.cutscene) R.cutscene = { name: G.cine.name, watched: watch, length: G.cine.dur(G.cine.name) }; if (!watch && stateT > 1.2) confirm(1); return; }
+    if (G.state === 'cutscene') { if (!R.cutscene) R.cutscene = { name: G.entrance && G.entrance.active ? 'entrance' : G.cine.name, watched: watch, length: G.cine.has(G.cine.name) ? G.cine.dur(G.cine.name) : null }; /* v11: level entrances (entrance.js) are not cine shots */ if (!watch && stateT > 1.2) confirm(1); return; }
     if (G.state === 'dialog') { if (stateT > 0.5 && confirm(0.45)) R.dialogLines++; return; }
     if (G.state === 'pause') { if (pausedAt < 0) { pausedAt = t; R.checks.pause = true; log('paused'); } if (t - pausedAt > 0.5 && t - lastConfirm > 1) { lastConfirm = t; dev.pause(); if (mode === 'touch') dev.confirm(); } return; }
     if (G.state === 'win') { if (run !== 'story') { if (pickLevel !== 0) { R.checks.boost = R.checks.pause = true; } const miss = Object.entries(R.checks).filter((e) => !e[1]).map((e) => e[0]); return finish(miss.length === 0, miss.join(',') || 'level cleared'); } if (stateT > 0.8) confirm(1.2); return; }

@@ -284,7 +284,7 @@ export function buildDecor(G, col, base, keep = []) {
   for (let i = 0; i < 5; i++) P.bike(out(9.5 + i * 2.5, -88.5, Math.PI / 2 + 0.2), [C.orange, C.dark, C.teal, C.cream, C.orange][i]);
   { const A = out(11, -86.6); A.rod([-1.2, 0.8, 0], [4.9, 0.8, 0], 0.03, C.metal); for (const x of [-1.2, 1.85, 4.9]) A.c(0.03, 0.03, 0.8, x, 0.4, 0, C.metal); }
   P.trailer(out(27.5, -90.5, 0)); P.caseStack(out(31.3, -94.6, Math.PI / 2), 3, rnd); P.caseStack(out(31.3, -98.6, Math.PI / 2), 2, rnd); P.pallet(out(21.5, -92, 0), rnd);
-  P.cabin(out(9, -123.5, 0), C.teal); P.cabin(out(13.2, -123.5, 0), C.teal);
+  P.cabin(out(34.5, -123.5, 0), C.teal); P.cabin(out(38.7, -123.5, 0), C.teal);   // v11: moved off the way in to the new front door (x 4.5-24)
   // --- the forecourt: video village by the gate, a soft box at each corner, the case tunnel, the crane, dolly track, the lighting truss
   { const A = out(50, -89.5, 0); P.tent(A, 3, 3, 2.3, C.orange, C.white); P.dirChair(A.at(-0.55, 0, 0.2, Math.PI), C.orange); P.dirChair(A.at(0.55, 0, 0.2, Math.PI), C.dark); P.cart(A.at(0, 0, 0.95, Math.PI), rnd); P.rug(A.at(0, 0, 0), 2.6, 2.4, C.teal); }
   for (const [x, z, ry] of [[40.5, -86.5, 0.8], [119.5, -86.5, -0.8], [119.5, -123.5, -2.35], [40.5, -123.5, 2.35]]) P.lightStand(out(x, z, ry), 3.0, 0);
@@ -325,7 +325,7 @@ export function buildDecor(G, col, base, keep = []) {
   //     and a few plants. Far fewer pieces than before, with clear floor between them.
   const dens = G.Q.decor || 1;   // phones get a thinner dressing (the hand-placed pieces and the course stay the same)
   // where nothing may stand: the open timber floor the crew fight on (level 2), the stair landings, the lobby's way in
-  const NO = [...START_CLEAR, [17.2, 9.6, 32.4, 15.9, 1], [0.3, 7.3, 4.4, 16.2, 0], [0.3, 7.3, 4.4, 16.2, 1], [38.8, 4.2, 44.2, 9.0, 0], [38.8, 4.2, 44.2, 9.0, 1], [38.8, 4.2, 44.2, 9.0, 2], [10.4, 3.1, 16.5, 4.9, 1], [10.4, 3.1, 16.5, 4.9, 2], [7.6, 16.0, 10.3, 20.6, 0], [39.6, 10.3, 43.0, 13.7, 0], [39.6, 10.3, 43.0, 13.7, 1], [39.6, 10.3, 43.0, 13.7, 2]];
+  const NO = [...START_CLEAR, [17.2, 9.6, 32.4, 15.9, 1], [0.3, 7.3, 5.1, 16.2, 0], [0.3, 7.3, 5.1, 14.0, 1], [0.4, 15.6, 6.9, 20.6, 0], [6.6, 16.0, 9.6, 20.6, 0], [5.8, 16.6, 9.6, 20.4, 1], [7.3, 15.4, 8.8, 17.8, 1], [38.8, 4.2, 44.2, 9.0, 0], [38.8, 4.2, 44.2, 9.0, 1], [38.8, 4.2, 44.2, 9.0, 2], [10.4, 3.1, 16.5, 4.9, 1], [10.4, 3.1, 16.5, 4.9, 2], [39.6, 10.3, 43.0, 13.7, 1]];
   const blocked = (u, v, r, fi) => NO.some((n) => n[4] === fi && u > n[0] - r && u < n[2] + r && v > n[1] - r && v < n[3] + r);
   const placed = [[], [], []], count = { groups: 0, wall: 0, plants: 0, clutter: 0 };
   const floorAt = (u, v, y) => { const f = surface(u, v, y + 0.45, 0.6); return f !== null && Math.abs(f - y) < 0.06; };

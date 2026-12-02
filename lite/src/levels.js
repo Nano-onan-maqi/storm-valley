@@ -7,12 +7,12 @@ const Y = LAY.plateau.y, s = SB.s;
 const P = (u, v, h = SB.F2) => plan(u, v, h);                   // plan position on a floor
 const crew = (type, u, v, h = SB.F2 + 0.05) => { const p = P(u, v, h); return [type, p.x, p.z, p.y]; };
 const fly = (u, v, h) => { const p = P(u, v, h); return ['drone', p.x, p.z, p.y]; };
-const a0 = P(13.4, 9.9), a1 = P(37.6, 15.6);                   // the whole atrium: where the camera drones may fly
+const a0 = P(13.6, 8.0), a1 = P(28.2, 13.0);                   // the whole atrium: where the camera drones may fly
 const c0 = P(18, 9.9), c1 = P(31.6, 15.6);                       // its open timber floor, between the clothes rack and the sofas: where the crew stand
 export const ROOF = Y + Math.max(26, SB.RIDGE * s + 3);          // where Tim hovers: just above the ridge
 // bonus wind rings in the combat levels (loose: any order, they come back)
 const GATE_RINGS = [W(80, 6.2, -81.5, 0, 2.6), W(100, 2.6, -93, 0.3 + Math.PI / 2, 1.5), W(80, 7.2, -120.5, 0, 2.4), W(58, 9.6, -101, 0.5, 1.5), W(50, 3.6, -89.5, 0.12 + Math.PI / 2, 2.0), W(108, 9.5, -96, 0.6, 2.0)];
-const ATRIUM_RINGS = [I(14.6, 12.6, 6.5, Math.PI / 2, 1.9), I(26.6, 12.6, 6.7, Math.PI / 2, 2.1), I(35.2, 12.6, 6.5, Math.PI / 2, 1.9), I(21, 10.4, 9.6, Math.PI / 2, 1.7), I(30, 14.8, 9.6, Math.PI / 2, 1.7), I(25, 12.6, 12.2, Math.PI / 2, 1.8)];
+const ATRIUM_RINGS = [I(16.4, 10.3, 6.3, Math.PI / 2, 1.6), I(24.6, 11.0, 6.4, Math.PI / 2, 1.6), I(33.0, 10.6, 9.4, Math.PI / 2, 1.6), I(21, 10.4, 9.6, Math.PI / 2, 1.7), I(26.0, 15.6, 9.2, Math.PI / 2, 1.4),      /* v12: void bays A / B and the 3F above */ I(25, 12.6, 12.2, Math.PI / 2, 1.8)];
 
 export const LEVELS = [
   {

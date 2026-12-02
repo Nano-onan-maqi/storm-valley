@@ -27,9 +27,9 @@ export function buildStudio(G, col) {
     // banners flanking the way in
     for (const s of [-1, 1]) { const x = 80 + s * 21, bz = -88; P(cyl(0.13, 0.16, 10.4, 6), x, 5.2, bz, PAL.metal); P(box(2.1, 6.2, 0.1), x + s * 1.2, 7.0, bz, PAL.orange); P(box(2.1, 0.8, 0.11), x + s * 1.2, 9.1, bz, 0xfff3e0); col.addCircle(x, bz, 0.3, Y + 10.4); } }
 
-  // valley2 — the orange canopy over the entrance (2023 tour 02:15): flat perforated panels just above the white box, a fascia round
+  // valley2 — the orange canopy over the entrance (2023 tour 02:15; v11: the entrance is at the SE corner, on the stair's axis): flat perforated panels just above the white box, a fascia round
   // them, square orange columns along the outer edge, the one by the door carrying the building's number
-  { const S = st.s, pu = (u, v, h) => plan(u, v, h), a = pu(2.5, 21.0, 5.14), b = pu(24.5, 26.6, 5.14), cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, w = Math.abs(b.x - a.x), d = Math.abs(b.z - a.z), y = a.y;
+  { const S = st.s, pu = (u, v, h) => plan(u, v, h), a = pu(-7.0, 21.0, 5.14), b = pu(20.0, 26.6, 5.14), cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, w = Math.abs(b.x - a.x), d = Math.abs(b.z - a.z), y = a.y;
     const T2 = (() => { const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const q = c.getContext('2d'); q.fillStyle = '#ff6a26'; q.fillRect(0, 0, N, N); q.strokeStyle = '#d24a14'; q.lineWidth = 4; q.strokeRect(2, 2, N - 4, N - 4);
       const n = 12, sz = N / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const dn = 0.55 + 0.45 * Math.sin(i * 0.9 + j * 0.37) * Math.cos(j * 0.61 - i * 0.2), r = sz * (0.14 + 0.2 * Math.max(0, dn)), x = (i + 0.5) * sz, yy = (j + 0.5) * sz, up = (i + j) % 2 ? 1 : -1;
         q.fillStyle = 'rgba(255,240,224,0.92)'; q.beginPath(); q.moveTo(x - r, yy + up * r * 0.6); q.lineTo(x + r, yy + up * r * 0.6); q.lineTo(x, yy - up * r * 0.95); q.closePath(); q.fill(); }
@@ -37,8 +37,8 @@ export function buildStudio(G, col) {
     const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.18, d), toon({ map: T2, side: THREE.DoubleSide })); slab.position.set(cx, y + 0.09, cz); slab.castShadow = false; slab.receiveShadow = true;   // perforated: the sun still reaches the white box under it slab.name = 'canopy'; out.meshes.push(slab);
     const B2 = (bw, bh, bd, x, yy, z, c) => g.add(box(bw, bh, bd), M(x, yy, z), c);
     B2(w + 0.4, 0.9, 0.36, cx, y + 0.45, b.z, PAL.orangeDark); B2(0.36, 0.9, d + 0.4, a.x, y + 0.45, cz, PAL.orangeDark); B2(0.36, 0.9, d + 0.4, b.x, y + 0.45, cz, PAL.orangeDark);
-    for (const u of [3.2, 13.6, 23.8]) { const p = pu(u, 26.2, 0); B2(2.0, y - Y, 2.0, p.x, Y + (y - Y) / 2, p.z, PAL.orange); col.addBox(p.x, p.z, 1.0, 1.0, 0, Y - 1, y); }
-    { const p = pu(3.2, 26.2, 2.6), m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.2), new THREE.MeshBasicMaterial({ map: textTexture('6', { w: 128, h: 192, fg: '#ffffff', font: '700 150px Georgia, "Times New Roman", serif' }), transparent: true })); m.position.set(p.x, p.y, p.z + 1.02); out.meshes.push(m); } }
+    for (const u of [-6.2, 6.9, 19.3]) { const p = pu(u, 26.2, 0); B2(2.0, y - Y, 2.0, p.x, Y + (y - Y) / 2, p.z, PAL.orange); col.addBox(p.x, p.z, 1.0, 1.0, 0, Y - 1, y); }
+    { const p = pu(-6.2, 26.2, 2.6), m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.2), new THREE.MeshBasicMaterial({ map: textTexture('6', { w: 128, h: 192, fg: '#ffffff', font: '700 150px Georgia, "Times New Roman", serif' }), transparent: true })); m.position.set(p.x, p.y, p.z + 1.02); out.meshes.push(m); } }
 
   const mesh = new THREE.Mesh(g.build(), MAT.vc); mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = 'studio'; out.meshes.push(mesh);
 
